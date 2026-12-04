@@ -32,6 +32,7 @@ for s in 16 32 128 256 512; do
 done
 iconutil -c icns "$SET" -o "$APP/Contents/Resources/AppIcon.icns"
 rm -rf "$TMP"
+cp "$SRC/macos/icon.png" "$APP/Contents/Resources/icon.png"; cp "$SRC/macos/icon.png" "$APP/Contents/Resources/app/icon.png"
 
 if [ -f "$SRC/journal.csv" ] && [ ! -f "$DATA/journal.csv" ]; then
   cp "$SRC/journal.csv" "$DATA/journal.csv"; echo "     Moved your existing trade journal to $DATA"
@@ -44,7 +45,13 @@ if ! command -v uv >/dev/null 2>&1; then curl -LsSf https://astral.sh/uv/install
 echo "4/5  Adding a shortcut to your Desktop…"
 rm -f "$HOME/Desktop/Day-Trading Desk"
 ln -s "$APP" "$HOME/Desktop/Day-Trading Desk"
-touch "$APP"
+osascript -l JavaScript -e "ObjC.import('AppKit');
+  var img = \$.NSImage.alloc.initWithContentsOfFile('$APP/Contents/Resources/icon.png');
+  var ws = \$.NSWorkspace.sharedWorkspace;
+  ws.setIconForFileOptions(img, '$APP', 0);
+  ws.setIconForFileOptions(img, '$HOME/Desktop/Day-Trading Desk', 0);" >/dev/null 2>&1 || true
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" >/dev/null 2>&1 || true
+touch "$APP" "$APP/Contents/Resources/.icon-applied-v2"
 
 echo "5/5  Done! Opening Day-Trading Desk…"
 echo "     Desktop shortcut: Day-Trading Desk · App: $APP · Journal: $DATA"

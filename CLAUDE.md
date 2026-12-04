@@ -9,8 +9,10 @@ owner's Mac as `~/Applications/Day-Trading Desk.app`.
 3. Test locally: `uv run --python 3.12 --with-requirements requirements.txt streamlit run app.py --server.headless true`.
 4. Commit and push to `main`. The owner gets it the next time they quit and reopen the app.
 
-Changes to `macos/launcher.sh` also self-update. Changes to `install.command`, `macos/Info.plist` or the icon only
-apply on a fresh install.
+Changes to `macos/launcher.sh` self-update (a new launcher re-runs itself straight away). A changed `macos/icon.png` is
+also picked up on update and re-applied to the app and Desktop shortcut. Changes to `install.command` or
+`macos/Info.plist` only apply on a fresh install. The updater copies only `app.py`, `data.py`, `learn.py`,
+`requirements.txt`, `VERSION` and the icon, so keep app code in those files (no new modules).
 
 ## Rules
 - The repo is **public**: never commit personal data. The journal lives on the Mac in `~/Documents/Day-Trading Desk/`.

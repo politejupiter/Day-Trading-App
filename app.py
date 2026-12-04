@@ -19,7 +19,8 @@ from plotly.subplots import make_subplots
 import data
 import learn
 
-st.set_page_config(page_title="Day-Trading Desk", page_icon="📈", layout="wide")
+_ICON = Path(__file__).parent / "icon.png"
+st.set_page_config(page_title="Day-Trading Desk", page_icon=str(_ICON) if _ICON.exists() else "📈", layout="wide")
 
 APP_DIR = Path(__file__).parent
 DATA_DIR = Path(os.environ.get("DTD_DATA", APP_DIR))
