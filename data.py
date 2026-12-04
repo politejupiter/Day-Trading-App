@@ -81,6 +81,11 @@ def _norm_news(item: dict, ticker: str) -> dict | None:
            or (c.get("clickThroughUrl") or {}).get("url")
            or item.get("link"))
     provider = (c.get("provider") or {}).get("displayName") or item.get("publisher") or ""
+    thumb = None
+    th = c.get("thumbnail") or item.get("thumbnail") or {}
+    res = th.get("resolutions") or []
+    small = [r for r in res if r.get("tag") == "170x128"]
+    thumb = (small[0] if small else (res[0] if res else {})).get("url") or th.get("originalUrl")
     return {
         "ticker": ticker,
         "title": title.strip(),
@@ -88,6 +93,7 @@ def _norm_news(item: dict, ticker: str) -> dict | None:
         "provider": provider,
         "url": url,
         "time": when,
+        "thumb": thumb,
     }
 
 
